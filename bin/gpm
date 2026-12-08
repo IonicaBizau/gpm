@@ -31,6 +31,8 @@ var inputOpt = new CLP.Option(["i", "input"], "The NPM package name or git url."
   , destOpt = new CLP.Option(["t", "destination"], "Where to install the package.", "path")
   , nm_destOpt = new CLP.Option(["n", "node module destination"], "Name of the  node_module folder.", "folder name", "node_modules")
   , depthOpt = new CLP.Option(["d", "depth"], "The depth value. Default is Infinity.", "depth")
+  , filterOpt = new CLP.Option(["f", "filter"], "Clone only the dependencies whose name matches this regular expression (the others are skipped).", "regex")
+  , flattenOpt = new CLP.Option(["flatten"], "Clone all the repositories in the destination directory and link them in the node_modules directories.")
   , parser = new CLP({
         name: Package.name
       , version: Package.version
@@ -39,6 +41,8 @@ var inputOpt = new CLP.Option(["i", "input"], "The NPM package name or git url."
             "gpm -i git-stats # Installs git-stats and its dependencies from git repositories."
           , "gpm -i git@github.com:IonicaBizau/git-stats.git # Does the same, but providing the git url"
           , "gpm -i . # install the local package dependencies"
+          , "gpm -i my-module -f '^@my_scope/' # Clone only the dependencies from the @my_scope scope"
+          , "gpm -i my-module --flatten # Clone my-module and its dependencies in the current directory, linking them"
         ]
       , docs_url: Package.homepage
       , process: true
@@ -48,6 +52,8 @@ var inputOpt = new CLP.Option(["i", "input"], "The NPM package name or git url."
       , destOpt
       , nm_destOpt
       , depthOpt
+      , filterOpt
+      , flattenOpt
     ])
   ;
 
@@ -73,6 +79,8 @@ var pack = new Gpm(inputOpt.value, {
   , dest: Deffy(destOpt.value, undefined, true)
   , nm_dest: Deffy(nm_destOpt.value, undefined, true)
   , depth: depthOpt.value || Infinity
+  , filter: filterOpt.value || undefined
+  , flatten: flattenOpt.is_provided
 });
 
 pack.install(function (err) {
