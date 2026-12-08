@@ -34,6 +34,11 @@ Options:
   -t, --destination <path>                     Where to install the package.
   -n, --node module destination <folder name>  Name of the  node_module folder.
   -d, --depth <depth>                          The depth value. Default is Infinity.
+  -f, --filter <regex>                         Clone only the dependencies whose name matches
+                                               this regular expression (the others are skipped).
+  --flatten                                    Clone all the repositories in the destination
+                                               directory and link them in the node_modules
+                                               directories.
   -h, --help                                   Displays this help.
   -v, --version                                Displays version information.
 
@@ -41,6 +46,8 @@ Examples:
   gpm -i git-stats # Installs git-stats and its dependencies from git repositories.
   gpm -i git@github.com:IonicaBizau/git-stats.git # Does the same, but providing the git url
   gpm -i . # install the local package dependencies
+  gpm -i my-module -f '^@my_scope/' # Clone only the dependencies from the @my_scope scope
+  gpm -i my-module --flatten # Clone my-module and its dependencies in the current directory, linking them
 
 Documentation can be found at https://github.com/IonicaBizau/gpm
 ```
